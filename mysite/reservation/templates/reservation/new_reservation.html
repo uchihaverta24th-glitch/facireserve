@@ -1,0 +1,56 @@
+{% extends "reservation/base_user.html" %}
+{% block title %}New Reservation - FaciReserve{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">New Reservation</h1>
+      <div class="muted">Start a new reservation</div>
+    </div>
+  </div>
+  <div class="card" style="padding:20px;">
+    <div id="stepper">
+      <div id="step-1" class="step">
+        <h3>Select Facility & Schedule</h3>
+        <div>
+          <label>Facility</label>
+          <select id="facilitySelect" class="form-control">
+            <option value="">-- Select Facility --</option>
+            {% for f in available_facilities %}
+            <option value="{{ f.id }}">{{ f.name }} • {{ f.type.name }} (Capacity: {{ f.capacity }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div style="margin-top:12px;">
+          <label>Start (ISO datetime)</label>
+          <input type="datetime-local" id="startInput" class="form-control">
+          <label style="margin-top:8px;">End (ISO datetime)</label>
+          <input type="datetime-local" id="endInput" class="form-control">
+        </div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-primary" id="toStep2">Next: Equipment</button>
+        </div>
+      </div>
+      <div id="step-2" class="step" style="display:none;">
+        <h3>Select Equipment (GSO)</h3>
+        <div id="gsoEquipmentList"></div>
+        <h3>Computer Center Equipment</h3>
+        <div id="ccEquipmentList"></div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-ghost" id="backToStep1">Back</button>
+          <button class="btn btn-primary" id="toStep3">Next: Review</button>
+        </div>
+      </div>
+      <div id="step-3" class="step" style="display:none;">
+        <h3>Review & Submit</h3>
+        <div id="reviewContent"></div>
+        <div style="margin-top:12px;">
+          <button class="btn btn-ghost" id="backToStep2">Back</button>
+          <button class="btn btn-primary" id="submitReservation">Submit Reservation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="{% static 'js/common-actions.js' %}"></script>
+  <script src="{% static 'js/reservation.js' %}"></script>
+{% endblock %}

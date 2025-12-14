@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Holy Child Facility Reservation</title>
+    {% load static %}
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+<style>
+:root {
+    --accent-red: #c62828;
+    --accent-blue: #1e88e5;
+    --accent-dark: #8b0000;
+    --bg-dark: #0b0b0b;
+    --text-light: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+}
+
+/* NAVBAR */
+.navbar-top {
+    background: #000;
+    padding: 15px 40px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-brand-logo {
+    height: 50px;
+    display: flex;
+    align-items: center;
+}
+
+.navbar-brand-logo video {
+    height: 50px;
+    width: auto;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 35px;
+    align-items: center;
+    flex: 1;
+    margin-left: 50px;
+}
+
+.navbar-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.navbar-links a:hover {
+    color: var(--accent-red);
+}
+
+.navbar-auth {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-login, .btn-signup {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-login {
+    background: transparent;
+    color: #fff;
+    border: 1px solid #fff;
+}
+
+.btn-login:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+
+select#id_signup_department {
+padding: 0.4rem;
+}
+
+.btn-signup {
+    background: var(--accent-blue);
+    color: #fff;
+}
+
+.btn-signup:hover {
+    background: #155cb9;
+}
+
+/* HERO CAROUSEL */
+.hero-carousel {
+    position: relative;
+    height: 600px;
+    overflow: hidden;
+}
+
+.carousel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.carousel-slide.active {
+    display: block;
+    opacity: 1;
+}
+
+.carousel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.carousel-content {
+    color: #fff;
+    z-index: 5;
+}
+
+.carousel-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-content p {
+    font-size: 1.3rem;
+    margin-bottom: 30px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.carousel-controls {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    display: flex;
+    gap: 15px;
+}
+
+.carousel-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: rgba(0, 0, 0, 0.5);
+    color: #fff;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-btn:hover {
+    background: var(--accent-red);
+    border-color: var(--accent-red);
+}
+
+/* BOOKING FORM */
+.booking-form-container {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    width: 90%;
+    max-width: 1000px;
+}
+
+.booking-form {
+    background: #fff;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: #333;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+}
+
+.form-group input, .form-group select {
+    padding: 12px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    color: #333;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 8px rgba(30, 136, 229, 0.3);
+}
+
+.booking-form .btn-book {
+    background: var(--accent-red);
+    color: #fff;
+    border: none;
+    padding: 12px 35px;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.booking-form .btn-book:hover {
+    background: var(--accent-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(198, 40, 40, 0.4);
+}
+
+/* HERO WRAPPER */
+.hero-wrapper {
+    position: relative;
+    margin-bottom: 80px;
+}
+
+/* SECTIONS */
+.section-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* WELCOME SECTION */
+.welcome-section {
+    padding: 80px 0;
+    background: var(--bg-dark);
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.section-title p {
+    font-size: 1.1rem;
+    color: #aaa;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.facilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.facility-card {
+    background: #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: all 0.3s;
+    border: 1px solid #333;
+}
+
+.facility-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(198, 40, 40, 0.2);
+    border-color: var(--accent-red);
+}
+
+.facility-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.facility-card-content {
+    padding: 25px;
+}
+
+.facility-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.facility-card p {
+    color: #aaa;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.facility-card a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.facility-card a:hover {
+    color: var(--accent-red);
+}
+
+/* WHY CHOOSE US SECTION */
+.why-section {
+    padding: 80px 0;
+    background: #0a0a0a;
+    border-top: 1px solid #222;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+    margin-top: 50px;
+}
+
+.feature-item {
+    text-align: center;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background: rgba(198, 40, 40, 0.1);
+    border: 2px solid var(--accent-red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: var(--accent-red);
+}
+
+.feature-item h3 {
+    font-size: 1.2rem;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.feature-item p {
+    color: #aaa;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+/* EVENTS SECTION */
+.events-section {
+    padding: 80px 0;
+    background: var(--bg-dark);
+}
+
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.event-card {
+    position: relative;
+    height: 250px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #1a1a1a 0%, #0f0f0f 100%);
+    border: 1px solid #333;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.event-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(30, 136, 229, 0.2);
+    border-color: var(--accent-blue);
+}
+
+.event-card-content {
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.event-date {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--accent-red);
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.event-card h3 {
+    font-size: 1.3rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.event-card p {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* FOOTER */
+.footer {
+    background: #000;
+    padding: 60px 0 30px;
+    border-top: 1px solid #333;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h4 {
+    color: #fff;
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.footer-section p, .footer-section a {
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-section a:hover {
+    color: var(--accent-red);
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section li {
+    margin-bottom: 10px;
+}
+
+.newsletter-form {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 10px 15px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.newsletter-form input:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+}
+
+.newsletter-form button {
+    padding: 10px 20px;
+    background: var(--accent-red);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.newsletter-form button:hover {
+    background: var(--accent-dark);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+    text-align: center;
+    color: #666;
+    font-size: 0.85rem;
+}
+
+/* MODALS */
+.modal-wrapper {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-wrapper.active {
+    display: flex;
+    pointer-events: auto;
+}
+
+.modal-dialog {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    padding: 10px 25px 10px 25px;
+    border-bottom: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modal-header h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.modal-close:hover {
+    color: #fff;
+}
+
+.modal-body {
+    padding: 10px 25px;
+    pointer-events: auto;
+}
+
+.form-group-modal {
+    margin-bottom: 4px;
+}
+
+.form-group-modal label {
+    display: block;
+    color: #fff;
+    margin-bottom: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.form-group-modal input, .form-group-modal select {
+    width: 100%;
+    padding: 5px;
+    background: #0a0a0a;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    pointer-events: auto;
+}
+
+.form-group-modal input:focus, .form-group-modal select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    background-color: #151515;
+}
+
+.form-group-modal input::placeholder {
+    color: #666;
+}
+
+.form-group-modal select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 1em;
+    padding-right: 40px;
+}
+
+.form-note {
+    color: #888;
+    font-size: 0.8rem;
+    margin-top: 5px;
+}
+
+.btn-continue {
+    width: 100%;
+    padding: 7px;
+    background: var(--accent-blue);
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 1rem;
+}
+
+.btn-continue:hover {
+    background: #155cb9;
+    transform: translateY(-2px);
+}
+
+.form-link {
+    text-align: center;
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.form-link a {
+    color: var(--accent-blue);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.form-link a:hover {
+    color: var(--accent-red);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .navbar-links {
+        display: none;
+    }
+
+    .carousel-content h1 {
+        font-size: 1.8rem;
+    }
+
+    .carousel-content p {
+        font-size: 1rem;
+    }
+
+    .booking-form {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: 1.8rem;
+    }
+
+    .features-grid, .facilities-grid, .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-carousel {
+        height: 400px;
+    }
+
+    .booking-form-container {
+        width: 95%;
+        bottom: -50px;
+    }
+}
+
+/* MESSAGES BANNER */
+.messages-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 9999;
+    padding: 0;
+    margin: 0;
+}
+
+.message {
+    padding: 15px 20px;
+    margin: 0;
+    font-size: 0.95rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    animation: slideDown 0.4s ease-in-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.success {
+    background: rgba(16, 185, 129, 0.95);
+    color: #fff;
+    border-bottom: 2px solid #10b981;
+}
+
+.message.error {
+    background: rgba(198, 40, 40, 0.95);
+    color: #fff;
+    border-bottom: 2px solid #c62828;
+}
+
+.message.warning {
+    background: rgba(245, 158, 11, 0.95);
+    color: #fff;
+    border-bottom: 2px solid #f59e0b;
+}
+
+.message-close {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-size: 1.2rem;
+    padding: 0;
+    margin-left: 15px;
+}
+
+.message-close:hover {
+    opacity: 0.8;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-100%);
+    }
+}
+</style>
+
+</head>
+<body>
+    <!-- Messages Banner -->
+    {% if messages %}
+    <div class="messages-banner">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}" data-message-id="{{ forloop.counter }}">
+            <span>{{ message }}</span>
+            <button class="message-close" data-action="close-message">✕</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- NAVBAR -->
+    <nav class="navbar-top">
+        <div class="navbar-brand-logo">
+            <video autoplay muted loop playsinline>
+                <source src="{% static 'images/logotres.webm' %}" type="video/webm">
+                <img src="{% static 'images/holychildlogo.png' %}" alt="logo">
+            </video>
+        </div>
+        <div class="navbar-links">
+            <a href="#welcome">Facilities</a>
+            <a href="#events">Events</a>
+            <a href="#contact">Contact</a>
+            <a href="#about">About</a>
+        </div>
+            <!--// Modal open/close handled by common-actions.js via data-action attributes-->
+        <script src="{% static 'js/common-actions.js' %}"></script>
+        <div class="navbar-auth">
+            <button class="btn-login" data-action="open-login">Login</button>
+            <button class="btn-signup" data-action="open-signup">Sign up</button>
+        </div>
+    </nav>
+
+    <!-- HERO CAROUSEL -->
+    <div class="hero-wrapper">
+        <div class="hero-carousel">
+            <div class="carousel-slide active" data-bg="{% static 'images/lychild.jpg' %}">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h1>
+                            <span style="color: blue;">Holy</span>
+                            <span style="color: red;">Child</span>
+                            Facility Reservation
+                        </h1>
+                        <p>Book your preferred facilities with ease</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: linear-gradient(135deg, rgba(198, 40, 40, 0.7), rgba(30, 136, 229, 0.7));">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h1>Premium Facilities</h1>
+                        <p>Explore our wide range of quality venues</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-slide" style="background-image: linear-gradient(135deg, rgba(30, 136, 229, 0.7), rgba(198, 40, 40, 0.7));">
+                <div class="carousel-overlay">
+                    <div class="carousel-content">
+                        <h1>Easy Booking Process</h1>
+                        <p>Simple steps to reserve your event space</p>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-controls">
+                <button class="carousel-btn" data-action="change-slide" data-direction="-1">❮</button>
+                <button class="carousel-btn" data-action="change-slide" data-direction="1">❯</button>
+            </div>
+        </div>
+
+        <!-- BOOKING FORM -->
+        <div class="booking-form-container">
+            <form class="booking-form">
+                <div class="form-group">
+                    <label>Facility Type</label>
+                    <select required>
+                        <option>Select facility...</option>
+                        <option>Gym 1 (Basketball Court)</option>
+                        <option>Gym 2 (Volleyball Court)</option>
+                        <option>Conference Room</option>
+                        <option>Library</option>
+                        <option>Sports Complex</option>
+                        <option>Amphitheater</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Room Type</label>
+                    <select required>
+                        <option>Select room...</option>
+                        <option>Standard</option>
+                        <option>Premium</option>
+                        <option>VIP</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Check-in Date</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Check-out Date</label>
+                    <input type="date" required>
+                </div>
+                <div class="form-group">
+                    <label>Number of Guests</label>
+                    <select required>
+                        <option>1-10</option>
+                        <option>11-25</option>
+                        <option>26-50</option>
+                        <option>50+</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-book" data-action="open-login">BOOK NOW</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- WELCOME SECTION -->
+    <section class="welcome-section" id="welcome">
+        <div class="section-wrapper">
+            <div class="section-title">
+                <h2>Our Premium Facilities</h2>
+                <p>Access world-class facilities designed for your comfort and convenience</p>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <img src="{% static 'images/lychild.jpg' %}" alt="Conference Room">
+                    <div class="facility-card-content">
+                        <h3>Conference Rooms</h3>
+                        <p>State-of-the-art conference rooms equipped with modern technology for business meetings and presentations.</p>
+                        <a href="#">Learn more →</a>
+                    </div>
+                </div>
+                <div class="facility-card">
+                    <img src="{% static 'images/lychild.jpg' %}" alt="Auditorium">
+                    <div class="facility-card-content">
+                        <h3>Main Auditorium</h3>
+                        <p>Large capacity auditorium with excellent acoustics, perfect for lectures, seminars, and cultural events.</p>
+                        <a href="#">Learn more →</a>
+                    </div>
+                </div>
+                <div class="facility-card">
+                    <img src="{% static 'images/lychild.jpg' %}" alt="Sports Complex">
+                    <div class="facility-card-content">
+                        <h3>Sports Complex</h3>
+                        <p>Comprehensive sports facilities including gymnasium, courts, and training grounds for athletic activities.</p>
+                        <a href="#">Learn more →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION -->
+    <section class="why-section">
+        <div class="section-wrapper">
+            <div class="section-title">
+                <h2>Why Choose Holy Child?</h2>
+                <p>Experience excellence with our comprehensive facility management system</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>Easy Booking</h3>
+                    <p>Simple and intuitive online reservation system accessible 24/7</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>Expert Support</h3>
+                    <p>Dedicated support team ready to assist with all your facility needs</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>Best Quality</h3>
+                    <p>Premium facilities maintained to the highest standards</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>Flexible Hours</h3>
+                    <p>Extended operating hours to accommodate all schedules</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>Competitive Rates</h3>
+                    <p>Affordable pricing without compromising on quality</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">✓</div>
+                    <h3>Safety First</h3>
+                    <p>Secure facilities with comprehensive safety measures in place</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EVENTS SECTION -->
+    <section class="events-section" id="events">
+        <div class="section-wrapper">
+            <div class="section-title">
+                <h2>Upcoming Events</h2>
+                <p>Stay updated with exciting events happening at our facilities</p>
+            </div>
+            <div class="events-grid">
+                <div class="event-card">
+                    <div class="event-date">25 APR</div>
+                    <div class="event-card-content">
+                        <h3>Academic Conference 2024</h3>
+                        <p>Join us for our annual academic conference featuring renowned speakers and interactive sessions.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">22 JUN</div>
+                    <div class="event-card-content">
+                        <h3>Sports Championship</h3>
+                        <p>Inter-school sports competition showcasing athletic talents and team spirit.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">15 AUG</div>
+                    <div class="event-card-content">
+                        <h3>Cultural Showcase</h3>
+                        <p>Celebrate diverse cultures through performances, exhibitions, and cultural displays.</p>
+                    </div>
+                </div>
+                <div class="event-card">
+                    <div class="event-date">10 SEP</div>
+                    <div class="event-card-content">
+                        <h3>Technology Summit</h3>
+                        <p>Explore the latest innovations in technology with workshops and expert panels.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="contact">
+        <div class="footer-content">
+            <!-- Contact Info -->
+            <div class="footer-section">
+                <h4>Contact Us</h4>
+                <p><strong>Holy Child College of Davao</strong></p>
+                <p>Brgy. Sto. Niño, Green Meadows Subdivision, Tugbok, Davao del Sur 8000 Davao City, Philippines</p>
+                <p><strong>Phone:</strong> (082) 222-3456</p>
+                <p><strong>Email:</strong> daphne.omega@holychild.edu.ph</p>
+            </div>
+
+
+
+            <!-- Information Links -->
+            <div class="footer-section">
+                <h4>Information</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Facilities</a></li>
+                    <li><a href="#">Booking Guide</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+
+            <!-- Account Links -->
+            <div class="footer-section">
+                <h4>My Account</h4>
+                <ul>
+                    <li><a href="#">My Reservations</a></li>
+                    <li><a href="#">Booking History</a></li>
+                    <li><a href="#">Profile Settings</a></li>
+                    <li><a href="#">Payment Methods</a></li>
+                    <li><a href="#">Notifications</a></li>
+                    <li><a href="#">Logout</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-section">
+                <h4>Newsletter</h4>
+                <p>Subscribe to get updates about new facilities, events, and special offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer-bottom section-wrapper">
+            <p>&copy; 2025 Holy Child College of Davao. All rights reserved. | Facility Reservation System v1.0</p>
+        </div>
+    </footer>
+
+    <!-- LOGIN MODAL -->
+    <div class="modal-wrapper" id="loginModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="modal-close" data-action="close-login">✕</button>
+            </div>
+            <div class="modal-body">
+                <form action="{% url 'login' %}" method="post" id="loginForm">
+                    {% csrf_token %}
+                    <div class="form-group-modal">
+                        <label for="id_login_username">School Email</label>
+                        <input id="id_login_username" type="email" name="username" placeholder="firstname.lastname@holychild.edu.ph" autocomplete="email" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_login_password">Password</label>
+                        <input id="id_login_password" type="password" name="password" placeholder="Password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn-continue">Login</button>
+                </form>
+                    <div class="form-link">
+                    Don't have an account? <a href="#" data-action="open-signup">Sign up here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGNUP MODAL -->
+    <div class="modal-wrapper" id="signupModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h2>Create Account</h2>
+                <button class="modal-close" data-action="close-signup">✕</button>
+            </div>
+            <div class="modal-body">
+                <form action="{% url 'signup' %}" method="post" id="signupForm">
+                    {% csrf_token %}
+                    <div class="form-group-modal">
+                        <label for="id_signup_firstname">First Name *</label>
+                        <input id="id_signup_firstname" type="text" name="firstname" autocomplete="given-name" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_signup_lastname">Last Name *</label>
+                        <input id="id_signup_lastname" type="text" name="lastname" autocomplete="family-name" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_signup_password1">Password *</label>
+                        <input id="id_signup_password1" type="password" name="password1" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_signup_password2">Confirm Password *</label>
+                        <input id="id_signup_password2" type="password" name="password2" autocomplete="new-password" required>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_signup_department">Department</label>
+                        <select id="id_signup_department" name="department">
+                            <option value="college">College Department</option>
+                            <option value="basic">Basic Education</option>
+                        </select>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_signup_role">Role</label>
+                        <select id="id_signup_role" name="role">
+                            <option value="student">Student</option>
+                            <option value="faculty">Faculty</option>
+                        </select>
+                    </div>
+                    <div class="form-group-modal">
+                        <label for="id_signup_id_number">ID Number *</label>
+                        <input id="id_signup_id_number" type="text" name="id_number" autocomplete="off" required>
+                    </div>
+                    <p class="form-note">Your email will be: <strong>firstname.lastname@holychild.edu.ph</strong></p>
+                    <button type="submit" class="btn-continue">Create Account</button>
+                </form>
+                    <div class="form-link">
+                    Already have an account? <a href="#" data-action="open-login">Login here</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Carousel functionality
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+
+        // Initialize background images from data attributes
+        slides.forEach(slide => {
+            const bgUrl = slide.getAttribute('data-bg');
+            if (bgUrl) {
+                slide.style.backgroundImage = `url('${bgUrl}')`;
+            }
+        });
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+
+        // Modal open/close handled by common-actions.js via data-action attributes
+
+        // Auto-close messages after 5 seconds
+        document.querySelectorAll('.message').forEach(msg => {
+            setTimeout(() => {
+                if (msg && msg.parentElement) {
+                    msg.style.animation = 'slideUp 0.4s ease-in-out forwards';
+                    setTimeout(()=> msg.remove(), 400);
+                }
+            }, 5000);
+        });
+</script>
+    <script src="{% static 'js/common-actions.js' %}"></script>
+</body>
+</html>

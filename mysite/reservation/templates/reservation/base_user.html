@@ -1,0 +1,146 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}User Dashboard - FaciReserve{% endblock %}</title>
+
+  <!-- Keep the same variables as landing page -->
+  <style>
+    :root {
+      --accent-red: #c62828;
+      --accent-blue: #1e88e5;
+      --accent-dark: #8b0000;
+      --bg-dark: #0b0b0b;
+      --text-light: #ffffff;
+
+      --card-bg: #1a1a1a;
+      --muted: #aaa;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --radius: 8px;
+      --gap: 16px;
+      --sidebar-width: 260px;
+      --topbar-height: 64px;
+    }
+
+    /* Reset / base */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html,body { height: 100%; font-family: 'Segoe UI', Roboto, Arial, sans-serif; background: var(--bg-dark); color: var(--text-light); -webkit-font-smoothing:antialiased; }
+    a { color: inherit; text-decoration: none; }
+
+    /* App layout */
+    .app-shell { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100vh; }
+    .sidebar { background: var(--card-bg); border-right: 1px solid #222; width: var(--sidebar-width); padding: 20px; display:flex; flex-direction:column; gap: 12px; }
+    .sidebar .brand { display:flex; align-items:center; gap:12px; margin-bottom: 6px; }
+    .sidebar .brand img{ height:38px; width:auto; }
+    .sidebar .nav { margin-top: 12px; display:flex; flex-direction:column; gap:6px; }
+    .nav a { display:flex; align-items:center; gap:12px; padding:10px; border-radius:6px; color:var(--text-light); }
+    .nav a:hover, .nav a.active { background: rgba(255,255,255,0.03); color: var(--accent-blue); }
+
+    .topbar { height: var(--topbar-height); display:flex; align-items:center; padding: 12px 20px; background: rgba(0,0,0,0.4); border-bottom:1px solid #222; justify-content:space-between; gap:12px; position:sticky; top:0; z-index: 50; }
+    .topbar .left { display:flex; align-items:center; gap:12px; }
+    .topbar .search { min-width: 280px; max-width: 480px; width: 40%; }
+    .topbar input[type="search"]{ width:100%; padding:10px 12px; border-radius:6px; background:#0f0f0f; border:1px solid #222; color:var(--text-light); }
+    .topbar .actions { display:flex; gap:10px; align-items:center; }
+
+    /* Main content area */
+    .content { padding: 20px; }
+    .page-header { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom: 16px; }
+    .page-title { font-size:1.25rem; font-weight:700; }
+
+    /* Dashboard grid */
+    .grid { display:grid; grid-template-columns: 1fr 360px; gap: var(--gap); }
+    .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+
+    /* Cards */
+    .card { background: var(--card-bg); border:1px solid #222; border-radius: var(--radius); padding:16px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+    .small-card { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; }
+    .card .title { color:var(--muted); font-size:0.85rem; margin-bottom:8px; }
+    .card .value { font-size:1.4rem; font-weight:700; color: var(--text-light); }
+
+    .status-chip { padding:6px 10px; border-radius:999px; font-size:0.8rem; display:inline-block; }
+    .status-available { background: rgba(16,185,129,0.12); color: var(--success); }
+    .status-limited { background: rgba(245,158,11,0.08); color: var(--warning); }
+    .status-booked { background: rgba(198,40,40,0.08); color: var(--accent-red); }
+
+    /* Upcoming list */
+    .upcoming-list { display:flex; flex-direction:column; gap:10px; }
+    .upcoming-item { display:flex; gap:12px; align-items:center; padding:10px; border-radius:6px; background: rgba(255,255,255,0.02); }
+    .thumb { width:64px; height:48px; background:#111; border-radius:6px; object-fit:cover; }
+    .meta { flex:1; }
+    .meta .name { font-weight:700; }
+    .meta .info { color:var(--muted); font-size:0.9rem; }
+
+    /* Availability */
+    .availability-list { display:flex; flex-direction:column; gap:8px; }
+    .facility-chip { display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-radius:6px; background: rgba(255,255,255,0.02); }
+
+    /* Notifications */
+    .notifications { display:flex; flex-direction:column; gap:8px; }
+    .notification { display:flex; gap:10px; align-items:flex-start; padding:10px; border-radius:6px; background: rgba(255,255,255,0.02); }
+    .notification .time { color:var(--muted); font-size:0.8rem; margin-left:auto; }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; left:-100%; top:0; bottom:0; z-index:80; width: 80%; max-width:320px; transition: left .22s ease; }
+      .sidebar.open { left: 0; }
+      .topbar .search { display:none; }
+      .grid { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* Utility */
+    .btn { padding:10px 14px; border-radius:6px; font-weight:700; cursor:pointer; border: none; }
+    .btn-primary { background: var(--accent-red); color: #fff; }
+    .btn-ghost { background: transparent; border:1px solid #2a2a2a; color:var(--text-light); }
+    .muted { color:var(--muted); font-size:0.9rem; }
+  </style>
+
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    {% include "reservation/_sidebar.html" %}
+
+    <div style="display:flex;flex-direction:column;min-height:100vh;">
+      {% include "reservation/_topbar.html" %}
+      <main class="content" id="mainContent">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <script>
+    // Sidebar toggle for mobile
+    (function(){
+      const sidebar = document.querySelector('.sidebar');
+      const openBtn = document.querySelector('[data-open-sidebar]');
+      const closeBtn = document.querySelector('[data-close-sidebar]');
+
+      if (openBtn) openBtn.addEventListener('click', () => sidebar.classList.add('open'));
+      if (closeBtn) closeBtn.addEventListener('click', () => sidebar.classList.remove('open'));
+
+      // Simple keyboard shortcut: "N" to jump to new reservation (if exists)
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'N' || e.key === 'n') {
+          const el = document.querySelector('[data-new-reservation]');
+          if (el) el.click();
+        }
+      });
+
+      // Close offcanvas when clicking outside (mobile)
+      document.addEventListener('click', (ev) => {
+        if (!window.matchMedia('(max-width: 992px)').matches) return;
+        if (!sidebar.classList.contains('open')) return;
+        const isInside = ev.target.closest('.sidebar') || ev.target.closest('[data-open-sidebar]');
+        if (!isInside) sidebar.classList.remove('open');
+      });
+    })();
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "reservation/base_user.html" %}
+{% block title %}Equipment - FaciReserve{% endblock %}
+{% block page_title %}Equipment{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="title">Available Equipment</div>
+    <div style="margin-top:12px;">
+      {% for eq in equipment_list %}
+        <div class="facility-chip" style="margin-bottom:8px;">
+          <div style="display:flex;gap:10px;align-items:center;">
+            <img src="{{ eq.image.url|default:'/static/images/lychild.jpg' }}" alt="{{ eq.name }}" style="width:48px;height:36px;border-radius:6px;object-fit:cover" />
+            <div>
+              <div style="font-weight:700">{{ eq.name }}</div>
+              <div class="muted" style="font-size:0.85rem">{{ eq.get_equipment_type_display }} • Quantity {{ eq.quantity }}</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;margin-top:8px;">
+            <a class="btn btn-ghost" href="{% url 'equipment_detail' eq.id %}">View</a>
+          </div>
+        </div>
+      {% empty %}
+        <div class="muted">No equipment available.</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

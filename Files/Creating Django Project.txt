@@ -1,0 +1,54 @@
+- Creating Django Project: django-admin startproject mysite
+
+- Run the Development Server: 📍
+cd mysite
+python manage.py runserver
+
+- Running the server on my IP address: python manage.py runserver 192.168.1.103:8000
+
+
+
+
+
+- Apply the migrations: python manage.py migrate
+
+- Creating folder through terminal: python manage.py startapp reservation
+
+- cd C:\Users\user\Projects\facireserve\mysite
+
+- Plain folder or file in VS Code:
+mkdir reservation       # creates a folder
+touch reservation.py    # creates a file
+
+- PyMySQL Library installation: pip install pymysql
+- pip install Pillow
+- pip install cryptography
+- Via CMD: CREATE DATABASE facireserve_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+- python manage.py makemigrations
+- python manage.py migrate
+
+
+- Installing OpenSSH Server through PowerShell (running as administrator):
+Add-WindowsCapability -Online -Name OpenSSH.Server~~~~0.0.1.0
+
+- ssh -L 3306:localhost:3306 username@your-public-ip
+- ssh -L 3306:localhost:3306 user@119.111.183.166
+
+- Installing cloudflared Server through PowerShell (running as administrator):
+iwr -useb https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-windows-amd64.exe -OutFile cloudflared.exe
+- Moving to my PATH:
+move cloudflared.exe "C:\Windows\System32\cloudflared.exe"
+- cloudflared version: cloudflared --version
+- cloudfare login: cloudflared tunnel login
+
+
+cloudflared tunnel --url http://localhost:8000
+
+
+
+
+
+
+
+
+

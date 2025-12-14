@@ -1,0 +1,548 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Settings - Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --accent-red: #c62828;
+            --accent-blue: #1e88e5;
+            --accent-dark: #8b0000;
+            --bg-dark: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-muted: #888888;
+            --border-color: #333333;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-blue) 100%);
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header p {
+            margin: 10px 0 0 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .settings-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .settings-menu {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .menu-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background-color: rgba(30, 136, 229, 0.1);
+            color: var(--accent-blue);
+            padding-left: 25px;
+        }
+
+        .menu-item.active {
+            background-color: rgba(30, 136, 229, 0.2);
+            border-left: 4px solid var(--accent-blue);
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .menu-icon {
+            font-size: 1.2rem;
+        }
+
+        .settings-content {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            font-size: 1.8rem;
+            color: var(--accent-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background-color: rgba(30, 136, 229, 0.05);
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1565c0;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .info-box {
+            background-color: var(--bg-dark);
+            border-left: 4px solid var(--accent-blue);
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .info-box-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .danger-zone {
+            background-color: rgba(198, 40, 40, 0.1);
+            border: 2px solid var(--accent-red);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .danger-zone-title {
+            color: var(--accent-red);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        @media (max-width: 768px) {
+            .settings-container {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-menu {
+                position: static;
+                margin-bottom: 20px;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="container-fluid">
+            <h1>
+                <div class="header-icon">
+                    <i class="bi bi-gear"></i>
+                </div>
+                Settings
+            </h1>
+            <p>Configure admin account and system preferences</p>
+        </div>
+    </div>
+
+    <div class="container-fluid" style="padding: 0 30px;">
+        <a href="{% url 'admin_dashboard' %}" class="btn-back">
+            <i class="bi bi-arrow-left"></i> Back to Dashboard
+        </a>
+
+        <div class="settings-container">
+            <!-- Settings Menu -->
+            <div class="settings-menu">
+                <a href="#account" class="menu-item active" data-action="show-section" data-target="account">
+                    <i class="bi bi-person menu-icon"></i>
+                    Account Settings
+                </a>
+                <a href="#system" class="menu-item" data-action="show-section" data-target="system">
+                    <i class="bi bi-gear menu-icon"></i>
+                    System Settings
+                </a>
+                <a href="#security" class="menu-item" data-action="show-section" data-target="security">
+                    <i class="bi bi-shield-lock menu-icon"></i>
+                    Security
+                </a>
+                <a href="#about" class="menu-item" data-action="show-section" data-target="about">
+                    <i class="bi bi-info-circle menu-icon"></i>
+                    About
+                </a>
+            </div>
+
+            <!-- Settings Content -->
+            <div class="settings-content">
+                <!-- Account Settings Section -->
+                <div id="account-section" class="settings-section">
+                    <div class="section-title">
+                        <i class="bi bi-person section-icon"></i>
+                        Account Settings
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">Logged in as</div>
+                        <div class="info-box-text">{{ admin_user.username }}</div>
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <div class="form-group">
+                            <label for="first_name">First Name</label>
+                            <input 
+                                type="text" 
+                                id="first_name" 
+                                name="first_name" 
+                                value="{{ admin_user.first_name }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="last_name">Last Name</label>
+                            <input 
+                                type="text" 
+                                id="last_name" 
+                                name="last_name" 
+                                value="{{ admin_user.last_name }}"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                value="{{ admin_user.email }}" 
+                                required
+                            >
+                        </div>
+
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-check-circle"></i> Save Changes
+                            </button>
+                            <button type="reset" class="btn btn-secondary">
+                                <i class="bi bi-arrow-counterclockwise"></i> Reset
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- System Settings Section -->
+                <div id="system-section" class="settings-section" style="display: none;">
+                    <div class="section-title">
+                        <i class="bi bi-gear section-icon"></i>
+                        System Settings
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">System Information</div>
+                        <div class="info-box-text">
+                            <p><strong>Site Name:</strong> Holy Child Facility Reservation System</p>
+                            <p><strong>Version:</strong> 1.0.0</p>
+                            <p><strong>Last Updated:</strong> December 7, 2025</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Email Notifications</label>
+                        <div style="padding: 12px 15px; background-color: var(--bg-dark); border: 2px solid var(--border-color); border-radius: 8px;">
+                            <div style="margin-bottom: 10px;">
+                                <input type="checkbox" id="notify_reservations" checked>
+                                <label for="notify_reservations" style="display: inline; margin: 0; margin-left: 8px;">Notify on new reservations</label>
+                            </div>
+                            <div style="margin-bottom: 10px;">
+                                <input type="checkbox" id="notify_approvals" checked>
+                                <label for="notify_approvals" style="display: inline; margin: 0; margin-left: 8px;">Notify on approvals</label>
+                            </div>
+                            <div>
+                                <input type="checkbox" id="notify_system" checked>
+                                <label for="notify_system" style="display: inline; margin: 0; margin-left: 8px;">System notifications</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Section -->
+                <div id="security-section" class="settings-section" style="display: none;">
+                    <div class="section-title">
+                        <i class="bi bi-shield-lock section-icon"></i>
+                        Security
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">Account Security</div>
+                        <div class="info-box-text">
+                            <p><strong>Last Login:</strong> {{ admin_user.last_login|date:'M d, Y @ H:i'|default:"Never" }}</p>
+                            <p><strong>Account Status:</strong> Active</p>
+                        </div>
+                    </div>
+
+                    <h5 style="margin-top: 25px; margin-bottom: 15px;">Password Management</h5>
+                    <p style="color: var(--text-muted); margin-bottom: 15px;">Change your password regularly to keep your account secure.</p>
+
+                    <!-- Button trigger modal -->
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#changePasswordModal" aria-haspopup="dialog" aria-controls="changePasswordModal">
+                        <i class="bi bi-key"></i> Change Password
+                    </button>
+
+                    <!-- Change Password Modal -->
+                    <div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content" style="background-color:var(--card-bg); color:var(--text-light); border:1px solid var(--border-color);">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="changePasswordModalLabel"><i class="bi bi-key"></i> Change Password</h5>
+                                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                                </div>
+                                <form method="POST" id="changePasswordForm" novalidate>
+                                    {% csrf_token %}
+                                    <div class="modal-body">
+                                        <div class="form-group">
+                                            <label for="current_password">Current Password</label>
+                                            <input type="password" id="current_password" name="current_password" class="form-control" required aria-required="true">
+                                        </div>
+                                        <div class="form-group" style="margin-top:12px;">
+                                            <label for="new_password">New Password</label>
+                                            <input type="password" id="new_password" name="new_password" class="form-control" required aria-required="true">
+                                            <div class="form-hint">Minimum 8 characters recommended.</div>
+                                        </div>
+                                        <div class="form-group" style="margin-top:12px;">
+                                            <label for="confirm_password">Confirm New Password</label>
+                                            <input type="password" id="confirm_password" name="confirm_password" class="form-control" required aria-required="true">
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                        <button type="submit" class="btn btn-primary" name="action" value="change_password">Submit</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- About Section -->
+                <div id="about-section" class="settings-section" style="display: none;">
+                    <div class="section-title">
+                        <i class="bi bi-info-circle section-icon"></i>
+                        About
+                    </div>
+
+                    <div class="info-box">
+                        <div class="info-box-title">Holy Child Facility Reservation System</div>
+                        <div class="info-box-text">
+                            <p>A comprehensive facility reservation and management system designed for Holy Child College of Davao.</p>
+                            <p style="margin-top: 10px;"><strong>Features:</strong></p>
+                            <ul style="margin: 10px 0 0 20px;">
+                                <li>Facility reservation and booking</li>
+                                <li>Multi-stage approval workflows</li>
+                                <li>Real-time notifications</li>
+                                <li>Comprehensive analytics and reporting</li>
+                                <li>Activity tracking and audit logs</li>
+                                <li>User and facility management</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="info-box" style="margin-top: 20px; border-left-color: var(--accent-green);">
+                        <div class="info-box-title" style="color: var(--accent-green);">Version Information</div>
+                        <div class="info-box-text">
+                            <p><strong>System Version:</strong> 1.0.0</p>
+                            <p><strong>Release Date:</strong> December 2025</p>
+                            <p><strong>Status:</strong> Production Ready</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(el => {
+                el.style.display = 'none';
+            });
+
+            // Remove active class from all menu items
+            document.querySelectorAll('.menu-item').forEach(el => {
+                el.classList.remove('active');
+            });
+
+            // Show selected section
+            document.getElementById(section + '-section').style.display = 'block';
+
+            // Add active class to clicked menu item
+            event.target.closest('.menu-item').classList.add('active');
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/common-actions.js' %}"></script>
+</body>
+</html>

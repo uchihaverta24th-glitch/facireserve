@@ -1,0 +1,28 @@
+{% load static %}
+<header class="topbar" role="banner"><!--
+  <div class="left">
+    <button aria-label="Open menu" data-open-sidebar class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:8px;">
+      ☰
+    </button>
+    <div class="page-title" aria-hidden="true">{% block page_title %}Dashboard{% endblock %}</div>
+  </div>-->
+
+  <div class="search" role="search">
+    <input type="search" placeholder="Search facilities or reservations..." aria-label="Search facilities or reservations" />
+  </div>
+
+  <div class="actions">
+    <!-- Top-right buttons: Notifications only -->
+    <a class="btn btn-ghost" title="Notifications" href="{% url 'user_notifications' %}" data-notification-bell style="position:relative;">
+      <img src="{% static 'images/notification-bell.png' %}" alt="Notifications" style="height:18px;width:18px;margin-right:6px;display:inline-block;vertical-align:middle;" />
+    </a>
+
+    <div style="display:flex;align-items:center;gap:8px;">
+      <img src="{% static 'images/bella.jpg' %}" alt="User avatar" style="height:36px;width:36px;border-radius:999px;object-fit:cover" />
+      <div style="display:flex;flex-direction:column;">
+        <span style="font-weight:700; font-size:0.9rem;">{{ request.user.first_name|default:request.user.username }}</span>
+        <a href="{% url 'user_profile' %}" class="muted" style="font-size:0.78rem">View profile</a>
+      </div>
+    </div>
+  </div>
+</header>

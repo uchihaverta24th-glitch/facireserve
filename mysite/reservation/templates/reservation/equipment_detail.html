@@ -1,0 +1,32 @@
+{% extends "reservation/base_user.html" %}
+{% block title %}Equipment Detail - {{ equipment.name }} - FaciReserve{% endblock %}
+{% block page_title %}Equipment: {{ equipment.name }}{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <div class="title">{{ equipment.name }}</div>
+    <div style="margin-top:12px;">
+      <div style="display:flex;gap:18px;align-items:flex-start;">
+        <img src="{{ equipment.image.url|default:'/static/images/lychild.jpg' }}" alt="{{ equipment.name }}" style="width:200px;height:auto;border-radius:6px;object-fit:cover" />
+        <div>
+          <div style="font-weight:700">{{ equipment.get_equipment_type_display }}</div>
+          <div class="muted">Quantity: {{ equipment.quantity }}</div>
+          <div style="margin-top:12px">{{ equipment.description }}</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <form id="equipmentReservationForm">
+          <label>Quantity</label>
+          <input type="number" id="quantity" name="quantity" value="1" min="1" max="{{ equipment.quantity }}" />
+          <button type="button" class="btn btn-primary" data-action="reserve-equipment" data-eq-id="{{ equipment.id }}">Reserve</button>
+        </form>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/common-actions.js' %}"></script>
+<script src="{% static 'js/reservation.js' %}"></script>
+{% endblock %}

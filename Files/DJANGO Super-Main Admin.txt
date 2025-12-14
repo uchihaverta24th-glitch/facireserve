@@ -1,0 +1,21 @@
+DJANGO Super-Main Admin
+Password: Fudgeebarr321!
+
+Server: http://127.0.0.1:8000/
+
+- Via CMD: "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
+
+
+
+
+
+Administrator: admin.admin@holychild.edu.ph
+Password: pass123456 | qwerty123
+
+
+
+
+TO SHARE THE LINK THROUGH CLOUDFLARE TUNNEL:
+1. Open Terminal run and paste: python manage.py runserver
+2. Open a second Terminal and paste: cloudflared tunnel --url http://localhost:8000
+3. 

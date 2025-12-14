@@ -1,0 +1,38 @@
+{% load static %}
+<!-- Partial: Sidebar -->
+<aside class="sidebar" role="navigation" aria-label="Main navigation">
+  <div class="brand">
+    <img src="{% static 'images/holychildlogo.png' %}" alt="Holy Child" />
+    <div>
+      <div style="font-weight:700">Administrator</div>
+      <div class="muted" style="font-size:0.85rem">Facility Reservations</div>
+    </div>
+  </div>
+
+  <nav class="nav" aria-label="Dashboard menu">
+    <a href="{% url 'user_dashboard' %}" class="{% if request.resolver_match.url_name == 'user_dashboard' %}active{% endif %}">
+      <img src="{% static 'images/dashboard.png' %}" alt="Dashboard" style="height:20px;width:20px;display:inline-block;vertical-align:middle;margin-right:8px;" /><span>Dashboard</span>
+    </a>
+    <a href="{% url 'reserve_page' %}" class="{% if request.resolver_match.url_name == 'reserve_page' %}active{% endif %}">
+      <img src="{% static 'images/reserve.png' %}" alt="Reserve" style="height:20px;width:20px;display:inline-block;vertical-align:middle;margin-right:8px;" /><span>Reserve</span>
+    </a>
+    <a href="{% url 'user_reservations' %}" class="{% if request.resolver_match.url_name == 'user_reservations' %}active{% endif %}">
+      <img src="{% static 'images/my-reservation.png' %}" alt="My Reservations" style="height:20px;width:20px;display:inline-block;vertical-align:middle;margin-right:8px;" /><span>My Reservations</span>
+    </a>
+    <a href="{% url 'user_analytics' %}" class="{% if request.resolver_match.url_name == 'user_analytics' %}active{% endif %}">
+      <img src="{% static 'images/analytics.png' %}" alt="Analytics" style="height:20px;width:20px;display:inline-block;vertical-align:middle;margin-right:8px;" /><span>Analytics</span>
+    </a>
+    <a href="{% url 'user_profile' %}" class="{% if request.resolver_match.url_name == 'user_profile' %}active{% endif %}">
+      <img src="{% static 'images/profile.png' %}" alt="Profile" style="height:20px;width:20px;display:inline-block;vertical-align:middle;margin-right:8px;" /><span>Profile</span>
+    </a>
+    <a href="{% url 'user_help' %}" class="{% if request.resolver_match.url_name == 'user_help' %}active{% endif %}">
+      <img src="{% static 'images/help.png' %}" alt="Help" style="height:20px;width:20px;display:inline-block;vertical-align:middle;margin-right:8px;" /><span>Help</span>
+    </a>
+  </nav>
+
+  <div style="margin-top:auto; display:flex; flex-direction:column; gap:8px;">
+    <a class="btn btn-ghost" data-new-reservation href="{% url 'new_reservation' %}">+ New Reservation</a>
+    <a href="{% url 'logout' %}" class="btn btn-ghost" style="text-align:center">Logout</a>
+    <div style="font-size:0.8rem;color:var(--muted); margin-top:8px;">v1.0</div>
+  </div>
+</aside>

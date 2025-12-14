@@ -1,0 +1,657 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ facility.name }} - Facility Detail</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --accent-red: #c62828;
+            --accent-blue: #1e88e5;
+            --accent-dark: #8b0000;
+            --bg-dark: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-muted: #888888;
+            --border-color: #333333;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--accent-red) 0%, var(--accent-blue) 100%);
+            padding: 30px 0;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .page-header p {
+            margin: 10px 0 0 0;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .header-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .detail-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card-base {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 25px;
+        }
+
+        .card-header {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-header-icon {
+            font-size: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        input[type="text"],
+        input[type="number"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background-color: rgba(30, 136, 229, 0.05);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .type-badge {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .facility-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: var(--bg-dark);
+            border: 2px solid var(--border-color);
+        }
+
+        .facility-image.no-image {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--text-muted);
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--bg-dark);
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 10px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 5px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1565c0;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .reservations-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .reservation-item {
+            padding: 12px;
+            background-color: var(--bg-dark);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border-left: 3px solid var(--accent-blue);
+        }
+
+        .reservation-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .reservation-user {
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .reservation-date {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .reservation-status {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background-color: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .status-confirmed {
+            background-color: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .status-cancelled {
+            background-color: rgba(198, 40, 40, 0.2);
+            color: var(--accent-red);
+        }
+
+        .status-completed {
+            background-color: rgba(30, 136, 229, 0.2);
+            color: var(--accent-blue);
+        }
+
+        .empty-reservations {
+            text-align: center;
+            padding: 30px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            border-color: var(--accent-blue);
+            color: var(--accent-blue);
+        }
+
+        .confirmation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .confirmation-modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background-color: var(--card-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .modal-text {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-buttons button {
+            flex: 1;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-confirm {
+            background-color: var(--accent-blue);
+            color: white;
+        }
+
+        .modal-confirm:hover {
+            background-color: #1565c0;
+        }
+
+        .modal-cancel {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-light);
+        }
+
+        .modal-cancel:hover {
+            border-color: var(--text-light);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .detail-container {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <div class="container-fluid">
+            <h1>
+                <div class="header-icon">
+                    <i class="bi bi-building"></i>
+                </div>
+                {{ facility.name }}
+            </h1>
+            <p>Edit facility information and view reservation details</p>
+        </div>
+    </div>
+
+    <div class="container-fluid" style="padding: 0 30px;">
+        <a href="{% url 'facilities' %}" class="btn-back">
+            <i class="bi bi-arrow-left"></i> Back to Facilities
+        </a>
+
+        <div class="detail-container">
+            <!-- Main Content -->
+            <div>
+                <!-- Facility Image -->
+                <div class="card-base">
+                    {% if facility.image %}
+                        <img src="{{ facility.image.url }}" alt="{{ facility.name }}" class="facility-image">
+                    {% else %}
+                        <div class="facility-image no-image">
+                            <i class="bi bi-image"></i>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Edit Form -->
+                <form id="facilityForm" method="POST" class="card-base">
+                    {% csrf_token %}
+                    
+                    <div class="card-header">
+                        <i class="bi bi-pencil card-header-icon"></i>
+                        Edit Facility Information
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">Facility Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            value="{{ facility.name }}" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Facility Type</label>
+                        <select id="type" name="type" required>
+                            <option value="">-- Select a Type --</option>
+                            {% for ftype in facility_types %}
+                                <option value="{{ ftype.id }}" {% if facility.type.id == ftype.id %}selected{% endif %}>
+                                    {{ ftype.name }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="capacity">Capacity (Number of People)</label>
+                        <input 
+                            type="number" 
+                            id="capacity" 
+                            name="capacity" 
+                            value="{{ facility.capacity }}" 
+                            min="1" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea 
+                            id="description" 
+                            name="description" 
+                            required
+                        >{{ facility.description }}</textarea>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button type="button" class="btn btn-secondary" data-action="reset-form" data-target="#facilityForm">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset
+                        </button>
+                        <button type="button" class="btn btn-primary" data-action="show-confirmation" data-target="#confirmationModal">
+                            <i class="bi bi-check-circle"></i> Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Sidebar -->
+            <div>
+                <!-- Facility Info Card -->
+                <div class="card-base">
+                    <div class="card-header">
+                        <i class="bi bi-info-circle card-header-icon"></i>
+                        Facility Info
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label">Type</div>
+                        <span class="type-badge">{{ facility.type.name }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label">Capacity</div>
+                        <div class="info-value">{{ facility.capacity }} people</div>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label">Total Reservations</div>
+                        <div class="info-value">{{ facility.reservation_count }}</div>
+                    </div>
+
+                    <div class="info-row">
+                        <div class="info-label">Created</div>
+                        <div class="info-value" style="font-size: 0.95rem;">
+                            <i class="bi bi-calendar"></i> 
+                            {% now 'M d, Y' %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reservation Stats -->
+                <div class="card-base">
+                    <div class="card-header">
+                        <i class="bi bi-calendar-check card-header-icon"></i>
+                        Reservation Stats
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-icon">
+                            <i class="bi bi-calendar-event"></i>
+                        </div>
+                        <div class="stat-value">{{ facility.reservation_count }}</div>
+                        <div class="stat-label">Total Reservations</div>
+                    </div>
+                </div>
+
+                <!-- Recent Reservations -->
+                <div class="card-base">
+                    <div class="card-header">
+                        <i class="bi bi-clock-history card-header-icon"></i>
+                        Recent Reservations
+                    </div>
+
+                    {% if recent_reservations %}
+                        <div class="reservations-list">
+                            {% for reservation in recent_reservations %}
+                                <div class="reservation-item">
+                                    <div class="reservation-user">{{ reservation.user.get_full_name|default:reservation.user.username }}</div>
+                                    <div class="reservation-date">
+                                        <i class="bi bi-calendar"></i>
+                                        {{ reservation.start_time|date:'M d, Y @ H:i' }}
+                                    </div>
+                                    <span class="reservation-status status-{{ reservation.status }}">
+                                        {{ reservation.get_status_display }}
+                                    </span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="empty-reservations">
+                            <div class="empty-icon">
+                                <i class="bi bi-inbox"></i>
+                            </div>
+                            <p>No reservations yet</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirmation Modal -->
+    <div class="confirmation-modal" id="confirmationModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="bi bi-question-circle"></i>
+            </div>
+            <div class="modal-title">Confirm Changes</div>
+            <div class="modal-text">Are you sure you want to update the facility information?</div>
+            <div class="modal-buttons">
+                <button class="modal-cancel" data-action="hide-confirmation" data-target="#confirmationModal">Cancel</button>
+                <button class="modal-confirm" data-action="submit-form" data-target="#facilityForm">Update Facility</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/common-actions.js' %}"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

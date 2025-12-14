@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation Details - Admin</title>
+    {% load static %}
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --accent-red: #c62828;
+            --accent-blue: #1e88e5;
+            --accent-dark: #8b0000;
+            --bg-dark: #0a0a0a;
+            --bg-darker: #050505;
+            --card-bg: #1a1a1a;
+            --text-light: #ffffff;
+            --text-muted: #888888;
+            --border-color: #333333;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        .container-wrapper {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .btn-back {
+            background: rgba(198, 40, 40, 0.1);
+            border: 1px solid var(--accent-red);
+            color: var(--accent-red);
+            padding: 10px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-back:hover {
+            background: var(--accent-red);
+            color: #fff;
+        }
+
+        /* CARD */
+        .detail-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .detail-card h2 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        /* DETAIL ROWS */
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+
+        .detail-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: var(--text-light);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .detail-value.bold {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* STATUS CHIP */
+        .status-chip {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+        }
+
+        .status-confirmed {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success);
+        }
+
+        .status-completed {
+            background: rgba(30, 136, 229, 0.15);
+            color: var(--accent-blue);
+        }
+
+        .status-cancelled {
+            background: rgba(198, 40, 40, 0.15);
+            color: var(--accent-red);
+        }
+
+        /* FORMS */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-red);
+            box-shadow: 0 0 0 3px rgba(198, 40, 40, 0.1);
+        }
+
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .btn-primary {
+            padding: 12px 24px;
+            background: var(--accent-red);
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            padding: 12px 24px;
+            background: transparent;
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            flex: 1;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent-blue);
+            color: #fff;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container-wrapper {
+                padding: 20px 15px;
+            }
+
+            .page-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .detail-card {
+                padding: 20px;
+            }
+
+            .detail-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-wrapper">
+    <div class="page-header">
+        <div>
+            <h1>Reservation Details</h1>
+        </div>
+        <a href="{% url 'reservations' %}" class="btn-back">← Back to Reservations</a>
+    </div>
+
+    <!-- FACILITY & USER INFO -->
+    <div class="detail-card">
+        <h2>Basic Information</h2>
+        
+        <div class="detail-row">
+            <div class="detail-item">
+                <span class="detail-label">Facilities</span>
+                <div style="margin-top:6px;">
+                    <ul style="list-style:none;padding-left:0;margin:0;">
+                        {% for f in reservation.facilities.all %}
+                        <li style="margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+                            <div>
+                                <div class="detail-value bold">{{ f.name }}</div>
+                                <div class="detail-value" style="font-size:0.85rem;color:var(--text-muted);">{{ f.type.name }} • Capacity: {{ f.capacity }}</div>
+                            </div>
+                            <div>
+                                {% if can_manage and reservation.status == 'pending' %}
+                                    <button class="btn-secondary" data-action="approve-reservation-facility" data-res-id="{{ reservation.id }}" data-fac-id="{{ f.id }}">Approve</button>
+                                    <button class="btn-secondary" data-action="reject-reservation-facility" data-res-id="{{ reservation.id }}" data-fac-id="{{ f.id }}">Reject</button>
+                                {% endif %}
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Status</span>
+                <span class="status-chip status-{{ reservation.status }}">{{ reservation.get_status_display }}</span>
+            </div>
+        </div>
+
+        <div class="detail-row">
+            <div class="detail-item">
+                <span class="detail-label">Requester Name</span>
+                <span class="detail-value">{{ reservation.user.get_full_name|default:reservation.user.username }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Requester Email</span>
+                <span class="detail-value">{{ reservation.user.email }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- RESERVATION DATES & TIMES -->
+    <div class="detail-card">
+        <h2>Reservation Schedule</h2>
+        
+        <div class="detail-row">
+            <div class="detail-item">
+                <span class="detail-label">Start Date & Time</span>
+                <span class="detail-value">{{ reservation.start_time|date:"l, F j, Y" }}</span>
+                <span class="detail-value" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">{{ reservation.start_time|date:"H:i" }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">End Date & Time</span>
+                <span class="detail-value">{{ reservation.end_time|date:"l, F j, Y" }}</span>
+                <span class="detail-value" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">{{ reservation.end_time|date:"H:i" }}</span>
+            </div>
+        </div>
+
+        <div class="detail-row full">
+            <div class="detail-item">
+                <span class="detail-label">Duration</span>
+                <span class="detail-value">
+                    {% widthratio reservation.end_time|add:0 reservation.start_time|add:0 1 %} hours
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTES -->
+    {% if reservation.notes %}
+    <div class="detail-card">
+        <h2>Notes</h2>
+        <div style="background: rgba(255, 255, 255, 0.02); padding: 15px; border-radius: 6px; border-left: 3px solid var(--accent-blue);">
+            <p style="white-space: pre-wrap; line-height: 1.6;">{{ reservation.notes }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- METADATA -->
+    <div class="detail-card">
+        <h2>Metadata</h2>
+        
+        <div class="detail-row">
+            <div class="detail-item">
+                <span class="detail-label">Created At</span>
+                <span class="detail-value">{{ reservation.created_at|date:"M d, Y H:i" }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Last Updated</span>
+                <span class="detail-value">{{ reservation.updated_at|date:"M d, Y H:i" }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIONS -->
+    {% if can_manage %}
+    <div class="detail-card">
+        <h2>Actions</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="status">Change Status</label>
+                <select name="status" id="status">
+                    <option value="">-- Select Status --</option>
+                    {% for status_value, status_label in status_choices %}
+                    <option value="{{ status_value }}" {% if reservation.status == status_value %}selected{% endif %}>{{ status_label }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="button-group">
+                <button type="button" class="btn-primary" id="updateStatusBtn">Update Status</button>
+                <a href="{% url 'reservations' %}" class="btn-secondary" style="text-align: center; padding: 12px 24px; text-decoration: none; display: flex; align-items: center; justify-content: center;">Back to List</a>
+            </div>
+        </form>
+    </div>
+    {% endif %}
+</div>
+
+<!-- Action Modal for Reservation status changes -->
+<div class="modal-wrapper" id="detailActionModal" style="display:none;">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+        <div class="modal-header">
+            <h2 id="detailActionModalTitle">Confirm</h2>
+            <button class="modal-close" data-action="close-detail-modal">✕</button>
+        </div>
+        <div class="modal-body">
+            <div id="detailActionModalBody">Are you sure?</div>
+            <div style="margin-top:12px;display:flex;gap:8px;justify-content:flex-end;">
+                <button class="btn btn-ghost" data-action="close-detail-modal">Cancel</button>
+                <button class="btn btn-primary" id="detailActionConfirmBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+ </div>
+<script src="{% static 'js/common-actions.js' %}"></script>
+<script src="{% static 'js/reservation-detail.js' %}"></script>
+
+</body>
+</html>

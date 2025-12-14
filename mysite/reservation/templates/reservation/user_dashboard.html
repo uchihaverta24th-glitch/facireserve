@@ -1,0 +1,146 @@
+{% extends "reservation/base_user.html" %}
+{% load static %}
+{% block title %}Dashboard - FaciReserve{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Welcome back, {{ request.user.first_name|default:request.user.username }}</h1>
+      <div class="muted">Overview of your reservations and available facilities</div>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;"><!--
+      <button class="btn btn-ghost" data-action="navigate" data-href="{% url 'home' %}">My Reservations</button>
+      <button class="btn btn-primary" data-new-reservation>New Reservation</button> -->
+    </div>
+  </div>
+
+  <!-- Top summary cards -->
+  <div class="grid-3" style="margin-bottom:var(--gap);">
+    <div class="card small-card">
+      <div>
+        <div class="title">Upcoming Reservations</div>
+        <div class="value">{{ upcoming_count|default:'0' }}</div>
+      </div>
+      <div class="muted">Next 30 days</div>
+    </div>
+
+    <div class="card small-card">
+      <div>
+        <div class="title">Active Today</div>
+        <div class="value">{{ active_today|default:'0' }}</div>
+      </div>
+      <div class="muted">In-use now</div>
+    </div>
+
+    <div class="card small-card">
+      <div>
+        <div class="title">Pending Approvals</div>
+        <div class="value">{{ pending_count|default:'0' }}</div>
+      </div>
+      <div>
+        <a class="btn btn-ghost" href="{% url 'home' %}?filter=pending">View</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main grid: left = upcoming, right column = availability + notifications -->
+  <div class="grid">
+    <section>
+      <div class="card" style="margin-bottom:var(--gap);">
+        <div class="title">Upcoming Reservations</div>
+        <div class="upcoming-list" style="margin-top:12px;">
+          {% for res in upcoming_reservations %}
+          <div class="upcoming-item" role="article" aria-label="Reservation {{ res.id }}">
+            {% with first_fac=res.facilities.all|first %}
+              {% if first_fac %}
+                <img class="thumb" src="{{ first_fac.image.url|default:'/static/images/lychild.jpg' }}" alt="{{ first_fac.name }}" />
+              {% else %}
+                <img class="thumb" src="/static/images/lychild.jpg" alt="Facility" />
+              {% endif %}
+            {% endwith %}
+            <div class="meta">
+              <div class="name">{% for f in res.facilities.all %}{% if not forloop.first %}, {% endif %}{{ f.name }}{% endfor %}</div>
+              <div class="info">{{ res.start|date:"M d, Y, g:ia" }} — {{ res.duration_text }}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end;">
+              <span class="status-chip {% if res.status == 'confirmed' %}status-available{% elif res.status == 'pending' %}status-limited{% else %}status-booked{% endif %}">
+                {{ res.status|capfirst }}
+              </span>
+              <div style="display:flex;gap:6px;">
+                <a href="{% url 'home' %}" class="muted">View</a>
+                <a href="{% url 'home' %}" class="muted">Edit</a>
+              </div>
+            </div>
+          </div>
+          {% empty %}
+          <div class="muted">You have no upcoming reservations. <a href="{% url 'home' %}">Book a facility</a> to get started.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="title">Announcements</div>
+        <div style="margin-top:12px;">
+          {% for ann in announcements %}
+            <div style="padding:10px;border-radius:6px;margin-bottom:8px;background:rgba(255,255,255,0.02);">
+              <div style="font-weight:700">{{ ann.title }}</div>
+              <div class="muted" style="font-size:0.9rem">{{ ann.published_at|date:"M d, Y" }}</div>
+              <div class="muted" style="margin-top:8px">{{ ann.summary }}</div>
+            </div>
+          {% empty %}
+            <div class="muted">No announcements.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <aside>
+      <div class="card" style="margin-bottom:var(--gap);">
+        <div class="title">Facility Availability</div>
+        <div style="margin-top:12px;" class="availability-list">
+          {% for f in available_facilities %}
+            <div class="facility-chip">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <img src="{{ f.image.url|default:'/static/images/lychild.jpg' }}" alt="{{ f.name }}" style="width:48px;height:36px;border-radius:6px;object-fit:cover" />
+                <div>
+                  <div style="font-weight:700">{{ f.name }}</div>
+                  <div class="muted" style="font-size:0.85rem">{{ f.type }} • Capacity {{ f.capacity }}</div>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <span class="status-chip status-available">Available</span>
+                <a class="btn btn-primary" href="{% url 'home' %}">Book</a>
+              </div>
+            </div>
+          {% empty %}
+            <div class="muted">No facilities available right now.</div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="title">Notifications</div>
+        <div style="margin-top:12px;" class="notifications">
+          {% for note in notifications %}
+            <div class="notification" role="listitem">
+              <div style="width:36px;height:36px;border-radius:6px;background:#111;display:flex;align-items:center;justify-content:center;">🔔</div>
+              <div style="flex:1">
+                <div style="font-weight:700">{{ note.title }}</div>
+                <div class="muted" style="margin-top:6px">{{ note.short_text }}</div>
+              </div>
+              <div class="time">{{ note.created_at|timesince }} ago</div>
+            </div>
+          {% empty %}
+            <div class="muted">No notifications.</div>
+          {% endfor %}
+        </div>
+      </div>
+    </aside>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{% static 'js/notifications.js' %}"></script>
+{% endblock %}
